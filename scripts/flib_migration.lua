@@ -64,7 +64,6 @@ end
 --- @param migrations MigrationsTable
 --- @param format? string default: `%02d`
 --- @param ... any All additional arguments will be passed to each function within `migrations`.
---- @deprecated Use Lua migration files instead. See https://lua-api.factorio.com/latest/auxiliary/migrations.html#lua-migrations
 function flib_migration.run(old_version, migrations, format, ...)
   local migrate = false
   for version, func in pairs(migrations) do
@@ -92,7 +91,6 @@ end
 --- @param mod_name? string The mod to check against. Defaults to the current mod.
 --- @param ... any All additional arguments will be passed to each function within `migrations`.
 --- @return boolean run_generic_micrations
---- @deprecated Use Lua migration files instead. See https://lua-api.factorio.com/latest/auxiliary/migrations.html#lua-migrations
 function flib_migration.on_config_changed(e, migrations, mod_name, ...)
   local changes = e.mod_changes[mod_name or script.mod_name]
   local old_version = changes and changes.old_version
@@ -109,7 +107,6 @@ end
 --- on_configuration_changed event handler. Both arguments are optional.
 --- @param version_migrations MigrationsTable?
 --- @param generic_handler fun(e: ConfigurationChangedData)?
---- @deprecated Use Lua migration files instead. See https://lua-api.factorio.com/latest/auxiliary/migrations.html#lua-migrations
 function flib_migration.handle_on_configuration_changed(version_migrations, generic_handler)
   script.on_configuration_changed(function(e)
     if flib_migration.on_config_changed(e, version_migrations) and generic_handler then

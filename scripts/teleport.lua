@@ -55,7 +55,6 @@ function teleport.add_teleporter(network, start_pos, target_pos, starter_records
         local min_d2
         for _, tlp in pairs(network.teleporters) do
             if not tlp.inactive and tlp.trainstop and tlp.trainstop.valid then
-
                 if train and tlp.patterns and not (tlp.patterns[train.gpattern] or tlp.patterns[train.rpattern]) then
                     goto skip
                 end
@@ -636,7 +635,7 @@ end
 ---@field currently_burning LuaItemPrototype?
 ---@field remaining_burning_fuel number?
 ---@field heat number?
----@field fuel ItemWithQualityCounts[]
+---@field fuel ItemWithQualityCount[]
 
 ---@param device Device
 ---@return boolean

@@ -67,7 +67,6 @@ end
 
 
 local function migration_1_0_0()
-
     local context = yutils.get_context()
     convert_mask_to_pattern(context)
 
@@ -128,7 +127,7 @@ local function on_configuration_changed(data)
     migration.on_config_changed(data, migrations_table)
 
     yutils.fix_all(context)
-    
+
     --- Init UI
     yutils.init_ui(context)
 end
@@ -215,7 +214,7 @@ local function fix_device(device)
     if device.parking_penalty then
         device.parking_penalty = nil
         device.is_parking = true
-   end
+    end
 end
 
 ---@param network SurfaceNetwork
@@ -226,7 +225,6 @@ end
 
 ---@param context Context
 function yutils.fix_all(context)
-
     local devices_runtime = Runtime.get("Device")
     for _, device in pairs(devices_runtime.map) do
         ---@cast device Device
