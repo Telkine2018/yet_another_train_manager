@@ -1025,6 +1025,12 @@ local function process_device(device)
                     end
                 end
             end
+            local train = device.train
+            if train and monitor_train_states[train.state] and
+                (tick - train.refresh_tick) >= fuel_refresh_delay then
+                yutils.check_refuel(train)
+                device.train.timeout_tick = nil
+            end
             return
         end
 
@@ -1076,7 +1082,7 @@ local function process_device(device)
                 for name, pmap in pairs(network.productions) do
                     for _, product in pairs(pmap) do
                         if band(product.device.network_mask, network_mask) ~= 0 then
-                            local prev  = (items[name] or 0)
+                            local prev    = (items[name] or 0)
                             local current = (product.provided - product.requested)
                             if current > prev then
                                 items[name] = current
@@ -1085,7 +1091,7 @@ local function process_device(device)
                     end
                 end
             end
-            
+
             ::end_prod::
             local filters = yutils.build_filters(items, 1)
             if device.out_red.valid then
